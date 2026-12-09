@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS GAMING - Player Profile</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🎮 PLAYER PROFILE</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="snake.html">Snake Game</a>
+            <a href="leaderboard.html">Leaderboard</a>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+        
+<h2 id="welcomeMessage">Welcome, Player!</h2>
+
+<div class="profile-card">
+    <h3>👤 CUSTOMIZE YOUR PROFILE</h3>
+
+    <div style="font-size: 55px;" id="avatarPreview">🎮</div>
+
+    <label for="playerName">Your Username:</label>
+    <input
+        type="text"
+        id="playerName"
+        placeholder="Enter your gamer name"
+        maxlength="20"
+    >
+
+    <h3>Choose Your Avatar</h3>
+
+    <div class="avatar-options">
+        <button type="button" onclick="chooseAvatar('🎮')">🎮</button>
+        <button type="button" onclick="chooseAvatar('👑')">👑</button>
+        <button type="button" onclick="chooseAvatar('🐉')">🐉</button>
+        <button type="button" onclick="chooseAvatar('🚀')">🚀</button>
+        <button type="button" onclick="chooseAvatar('👾')">👾</button>
+        <button type="button" onclick="chooseAvatar('⚡')">⚡</button>
+    </div>
+
+    <button class="btn" onclick="saveProfile()">
+        SAVE PROFILE
+    </button>
+</div>
+
+
+        <div class="profile-card">
+            <h3>🏆 Your Gaming Statistics</h3>
+
+            <p>Total Games Played:
+                <span id="totalGames">0</span>
+            </p>
+
+            <p>Highest Snake Score:
+                <span id="bestScore">0</span>
+            </p>
+
+            <p>Leaderboard Rank:
+                <span id="rank">-</span>
+            </p>
+        </div>
+
+        <a href="index.html" class="btn">BACK TO HOME</a>
+    </main>
+
+    
+<script>
+    let selectedAvatar = "🎮";
+
+    // Load saved player details
+    function loadProfile() {
+        const savedName = localStorage.getItem("nexusName");
+        const savedAvatar = localStorage.getItem("nexusAvatar");
+
+        if (savedName) {
+            document.getElementById("playerName").value = savedName;
+            document.getElementById("welcomeMessage").textContent =
+                "Welcome, " + savedName + "!";
+        }
+
+        if (savedAvatar) {
+            selectedAvatar = savedAvatar;
+            document.getElementById("avatarPreview").textContent =
+                savedAvatar;
+        }
+
+        updateStats();
+    }
+
+    // Choose an avatar
+    function chooseAvatar(avatar) {
+        selectedAvatar = avatar;
+
+        document.getElementById("avatarPreview").textContent =
+            avatar;
+    }
+
+    // Save player profile
+    function saveProfile() {
+        const name = document.getElementById("playerName")
+            .value.trim();
+
+        if (name === "") {
+            alert("Please enter your gamer name!");
+            return;
+        }
+
+        localStorage.setItem("nexusName", name);
+        localStorage.setItem("nexusAvatar", selectedAvatar);
+
+        document.getElementById("welcomeMessage").textContent =
+            "Welcome, " + name + "!";
+
+        alert("Profile saved successfully! 🎉");
+    }
+
+    // Update gaming statistics
+    function updateStats() {
+        const scores = JSON.parse(
+            localStorage.getItem("nexusScores") || "[]"
+        );
+
+        const bestScore = scores.length
+            ? Math.max(...scores.map(s => Number(s.score) || 0))
+            : 0;
+
+        document.getElementById("totalGames").textContent =
+            scores.length;
+
+        document.getElementById("bestScore").textContent =
+            bestScore;
+
+        document.getElementById("rank").textContent =
+            scores.length ? "See leaderboard" : "-";
+    }
+
+    // Run when page opens
+    loadProfile();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - Leaderboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #090914;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        h1 {
+            color: #c084fc;
+            text-shadow: 0 0 15px purple;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: #19192f;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #9333ea;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 7px;
+            border: none;
+            margin: 6px;
+            width: 180px;
+        }
+
+        button {
+            background: #9333ea;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 6px;
+        }
+
+        button:hover {
+            background: #6b21a8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 14px 8px;
+            border-bottom: 1px solid #39345d;
+        }
+
+        th {
+            color: #c084fc;
+        }
+
+        tr:hover {
+            background: #292945;
+        }
+
+        a {
+            color: #c084fc;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .winner {
+            color: #facc15;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🏆 NEXUS LEADERBOARD</h1>
+    <p>Compete, score and become the champion!</p>
+
+    <div class="container">
+
+        <h2>ADD A SCORE</h2>
+
+        <input type="text" id="playerName"
+            placeholder="Enter player name" maxlength="20">
+
+        <input type="number" id="playerScore"
+            placeholder="Enter score" min="0" max="1000000">
+
+        <br>
+
+        <button onclick="addScore()">ADD SCORE</button>
+
+        <h2>🏆 TOP PLAYERS</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+
+            <tbody id="leaderboard">
+            </tbody>
+        </table>
+
+        <button onclick="clearScores()">CLEAR SCORES</button>
+
+        <br>
+
+        <a href="index.html">← Back to Home</a>
+
+    </div>
+
+    <script>
+        function getScores() {
+            return JSON.parse(
+                localStorage.getItem("nexusScores") || "[]"
+            );
+        }
+
+        function saveScores(scores) {
+            localStorage.setItem(
+                "nexusScores",
+                JSON.stringify(scores)
+            );
+        }
+
+        function addScore() {
+            let name = document.getElementById("playerName")
+                .value.trim();
+
+            let score = Number(
+                document.getElementById("playerScore").value
+            );
+
+            if (!name || !/^\d+$/.test(
+                document.getElementById("playerScore").value.trim()
+            ) || score < 0 || score > 1000000) {
+                alert("Please enter a valid name and score!");
+                return;
+            }
+
+            let scores = getScores();
+
+            scores.push({
+                name: name,
+                score: score
+            });
+
+            scores.sort((a, b) => b.score - a.score);
+
+            saveScores(scores);
+
+            document.getElementById("playerName").value = "";
+            document.getElementById("playerScore").value = "";
+
+            displayScores();
+        }
+
+        function displayScores() {
+            let scores = getScores();
+
+            scores.sort((a, b) => b.score - a.score);
+
+            let html = "";
+
+            scores.forEach((player, index) => {
+                let medal = ["🥇", "🥈", "🥉"];
+
+                html += `
+                    <tr>
+                        <td>${medal[index] || index + 1}</td>
+                        <td>${escapeHTML(player.name)}</td>
+                        <td class="${index === 0 ? "winner" : ""}">
+                            ${player.score}
+                        </td>
+                    </tr>
+                `;
+            });
+
+            if (scores.length === 0) {
+                html = `
+                    <tr>
+                        <td colspan="3">No scores yet. Be the first!</td>
+                    </tr>
+                `;
+            }
+
+            document.getElementById("leaderboard").innerHTML = html;
+        }
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+        }
+
+        function clearScores() {
+            if (confirm("Are you sure you want to delete all scores?")) {
+                localStorage.removeItem("nexusScores");
+                displayScores();
+            }
+        }
+
+        displayScores();
+    </script>
+
+</body>
+</html>

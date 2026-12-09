@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS GAMING</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NEXUS GAMING LOADING SCREEN -->
+
+<div id="loadingScreen">
+    <h1 class="loading-logo">NEXUS GAMING</h1>
+
+    <p>PREPARING YOUR GAMING EXPERIENCE...</p>
+
+    <div class="loading-bar">
+        <div class="loading-progress"></div>
+    </div>
+
+    <h3 class="loading-text">LOADING...</h3>
+</div>
+
+
+<canvas id="particleCanvas"></canvas>
+
+
+<header>
+    <div class="logo">NEXUS<span> GAMING</span></div>
+   <nav>
+    <a href="#home">Home</a>
+    <a href="#games">Games</a>
+    <a href="leaderboard.html">Leaderboard 🏆</a>
+    <a href="profile.html">My Profile 👤</a>
+    <a href="#about">About</a>
+</nav>
+
+<div class="theme-switch">
+    <button id="themeToggle" onclick="toggleTheme()">
+        ☀️ LIGHT MODE
+    </button>
+</div>
+
+</header>
+
+<section class="hero" id="home">
+    <h1>WELCOME TO <span>NEXUS GAMING</span></h1>
+    <p>Enter the world of gaming. Play, compete and conquer!</p>
+    <a href="#games" class="btn">EXPLORE GAMES</a>
+</section>
+
+<section id="games">
+    <h2>OUR GAMES</h2>
+
+    <div class="game-container">
+        <div class="game-card">
+            <div class="game-icon">⭕</div>
+            <h3>Tic Tac Toe</h3>
+            <p>Challenge your friends!</p>
+            <button onclick="startTicTacToe()">PLAY NOW</button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🧠</div>
+            <h3>Brain Quiz</h3>
+            <p>Test your knowledge!</p>
+            <button onclick="startQuiz()">PLAY NOW</button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🎯</div>
+            <h3>Click Challenge</h3>
+            <p>Test your clicking speed!</p>
+            <button onclick="startClickGame()">PLAY NOW</button>
+        </div>
+        <div class="game-card">
+        <div class="game-icon">🐍</div>
+        <h3>Snake Game</h3>
+        <p>Eat, grow and beat your high score!</p>
+        <a href="snake.html" class="btn">PLAY NOW</a>
+    </div>
+    </div>
+</section>
+
+<section id="playArea">
+    <h2>GAME ARENA</h2>
+    <p id="status">Select a game to start!</p>
+    <div id="game"></div>
+</section>
+
+<section id="about">
+    <h2>ABOUT NEXUS GAMING</h2>
+    <p>Your ultimate gaming destination. Play exciting games, test your skills and have fun!</p>
+</section>
+
+<footer>
+    <p>© 2026 NEXUS GAMING | All Rights Reserved</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

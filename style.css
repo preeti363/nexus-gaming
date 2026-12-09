@@ -1,0 +1,543 @@
+
+/* NEXUS GAMING - MAIN STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090914;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION BAR */
+
+header {
+    background: #15152b;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #39345d;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #a855f7;
+}
+
+.logo span {
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #c084fc;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: radial-gradient(circle, #302052, #090914 75%);
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #c084fc;
+    text-shadow: 0 0 20px #a855f7;
+}
+
+.hero p {
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+/* BUTTONS */
+
+.btn, button {
+    background: #9333ea;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+    background: #6b21a8;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #a855f7;
+}
+
+/* GAMES SECTION */
+
+#games, #playArea, #about {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+h2 {
+    color: #c084fc;
+    margin-bottom: 30px;
+}
+
+.game-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.game-card {
+    background: #19192f;
+    border: 1px solid #39345d;
+    border-radius: 15px;
+    padding: 30px 20px;
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    border-color: #c084fc;
+    box-shadow: 0 0 20px #9333ea55;
+}
+
+.game-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.game-card h3 {
+    margin-bottom: 12px;
+}
+
+.game-card p {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+/* GAME ARENA */
+
+#playArea {
+    background: #121225;
+    min-height: 250px;
+}
+
+#status {
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(3, 85px);
+    justify-content: center;
+    gap: 8px;
+    margin: 20px;
+}
+
+.cell {
+    height: 85px;
+    background: #292945;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+.cell:hover {
+    background: #48406d;
+}
+
+/* QUIZ INPUT */
+
+#game input {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    margin: 10px;
+    max-width: 180px;
+}
+
+/* ABOUT SECTION */
+
+#about p {
+    color: #bbb;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #15152b;
+    padding: 25px;
+    text-align: center;
+    color: #aaa;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+
+/* PLAYER PROFILE PAGE */
+
+.profile-container {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.profile-container h2 {
+    color: #d580ff;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.profile-card {
+    background: #17132d;
+    border: 2px solid #9638ed;
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px auto 30px;
+    box-shadow: 0 0 20px #6b21a8;
+}
+
+.profile-card h3 {
+    color: #d580ff;
+    margin-bottom: 20px;
+}
+
+.profile-card p {
+    font-size: 19px;
+    margin: 15px 0;
+    color: white;
+}
+
+.profile-card span {
+    color: #d580ff;
+    font-weight: bold;
+}
+
+.profile-container .btn {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* DARK AND LIGHT MODE SWITCH */
+
+.theme-switch {
+    text-align: center;
+    margin: 20px;
+}
+
+#themeToggle {
+    padding: 12px 22px;
+    border: 2px solid #a855f7;
+    border-radius: 25px;
+    background: #17132d;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#themeToggle:hover {
+    box-shadow: 0 0 15px #a855f7;
+}
+
+/* LIGHT MODE */
+
+body.light-mode {
+    background: #f2f2ff;
+    color: #222;
+}
+
+body.light-mode header,
+body.light-mode footer {
+    background: #ffffff;
+    color: #222;
+}
+
+body.light-mode .game-card,
+body.light-mode .profile-card,
+body.light-mode #playArea {
+    background: #ffffff;
+    color: #222;
+    border-color: #9333ea;
+}
+
+body.light-mode p,
+body.light-mode h2,
+body.light-mode h3 {
+    color: #333;
+}
+
+/* ==================================
+   NEXUS GAMING - ADVANCED ANIMATIONS
+================================== */
+
+/* Smooth transitions */
+.game-card {
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+    transform-style: preserve-3d;
+}
+
+/* 3D hover effect */
+.game-card:hover {
+    transform: translateY(-12px) scale(1.04);
+    box-shadow: 0 0 25px #a855f7,
+                0 0 45px #6b21a8;
+}
+
+/* Animated neon buttons */
+.btn {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px #a855f7,
+                0 0 30px #9333ea;
+}
+
+/* Glowing heading */
+h1 {
+    animation: neonGlow 2s infinite alternate;
+}
+
+@keyframes neonGlow {
+    from {
+        text-shadow: 0 0 5px #a855f7;
+    }
+    to {
+        text-shadow: 0 0 20px #a855f7,
+                     0 0 35px #9333ea;
+    }
+}
+
+/* Smooth page entrance */
+
+body {
+    animation: pageEntrance 0.8s ease;
+}
+
+@keyframes pageEntrance {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* FUTURISTIC PARTICLE BACKGROUND */
+
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+
+#loadingScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    min-height: 100dvh;
+    z-index: 999999;
+    background: radial-gradient(circle, #24103d, #080014 75%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#loadingScreen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Make game cards fit nicely */
+.games-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 15px;
+}
+
+.game-card {
+    min-height: 200px;
+}
+
+/* Smaller spacing on smaller screens */
+@media (max-width: 768px) {
+    .games-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Smaller screens */
+@media (max-width: 850px) {
+    .game-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .game-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   NEXUS GAMING - ONE SCREEN HOMEPAGE
+===================================== */
+
+@media (min-width: 1000px) {
+
+    header {
+        padding: 10px 3%;
+        min-height: 65px;
+    }
+
+    .theme-switch {
+        margin: 0;
+    }
+
+    #themeToggle {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+
+    nav a {
+        margin-left: 12px;
+        font-size: 14px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .hero {
+        min-height: 0;
+        height: 190px;
+        padding: 15px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .hero p {
+        margin-bottom: 15px;
+    }
+
+    .hero .btn {
+        padding: 10px 20px;
+    }
+
+    #games {
+        padding: 15px 3%;
+    }
+
+    #games h2 {
+        margin-bottom: 15px;
+        font-size: 25px;
+    }
+
+    .game-container {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+    }
+
+    .game-card {
+        padding: 15px 10px;
+        min-height: 165px;
+    }
+
+    .game-icon {
+        font-size: 35px;
+        margin-bottom: 8px;
+    }
+
+    .game-card h3 {
+        margin-bottom: 8px;
+        font-size: 17px;
+    }
+
+    .game-card p {
+        margin-bottom: 12px;
+        font-size: 13px;
+    }
+
+    .game-card button,
+    .game-card .btn {
+        padding: 9px 15px;
+        font-size: 12px;
+    }
+}

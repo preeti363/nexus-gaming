@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - Snake Game</title>
+
+    <style>
+        body {
+            background: #090914;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #a855f7;
+            text-shadow: 0 0 15px purple;
+        }
+
+        canvas {
+            background: #15152b;
+            border: 3px solid #a855f7;
+            border-radius: 10px;
+            max-width: 100%;
+        }
+
+        button {
+            background: #9333ea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #6b21a8;
+        }
+
+        #score {
+            color: #4ade80;
+            font-size: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🐍 NEXUS SNAKE GAME</h1>
+
+    <h2>Score: <span id="score">0</span></h2>
+
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+    <p>Use your keyboard arrow keys to move!</p>
+
+    <button onclick="startGame()">START / RESTART</button>
+    <br>
+    <a href="index.html" style="color:#c084fc;">← Back to Home</a>
+
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const size = 20;
+
+        let snake;
+        let food;
+        let dx;
+        let dy;
+        let score;
+        let gameTimer;
+        let running = false;
+
+        function createFood() {
+            food = {
+                x: Math.floor(Math.random() * 20) * size,
+                y: Math.floor(Math.random() * 20) * size
+            };
+
+            if (snake.some(part =>
+                part.x === food.x && part.y === food.y
+            )) {
+                createFood();
+            }
+        }
+
+        function startGame() {
+            clearInterval(gameTimer);
+
+            snake = [
+                {x: 200, y: 200},
+                {x: 180, y: 200},
+                {x: 160, y: 200}
+            ];
+
+            dx = size;
+            dy = 0;
+            score = 0;
+            running = true;
+
+            document.getElementById("score").textContent = score;
+
+            createFood();
+            drawGame();
+
+            gameTimer = setInterval(updateGame, 120);
+        }
+
+        function drawGame() {
+            ctx.fillStyle = "#15152b";
+            ctx.fillRect(0, 0, 400, 400);
+
+            ctx.fillStyle = "#4ade80";
+
+            snake.forEach(part => {
+                ctx.fillRect(part.x, part.y, size - 2, size - 2);
+            });
+
+            ctx.fillStyle = "#ef4444";
+            ctx.fillRect(food.x, food.y, size - 2, size - 2);
+        }
+
+        function updateGame() {
+            const head = {
+                x: snake[0].x + dx,
+                y: snake[0].y + dy
+            };
+
+            const ateFood = head.x === food.x && head.y === food.y;
+
+            if (
+                head.x < 0 || head.x >= 400 ||
+                head.y < 0 || head.y >= 400 ||
+                snake.slice(0, ateFood ? undefined : -1)
+                    .some(part => part.x === head.x && part.y === head.y)
+            ) {
+                endGame();
+                return;
+            }
+
+            snake.unshift(head);
+
+            if (ateFood) {
+                score += 10;
+                document.getElementById("score").textContent = score;
+                createFood();
+            } else {
+                snake.pop();
+            }
+
+            drawGame();
+        }
+
+        
+            function endGame() {
+                running = false;
+                clearInterval(gameTimer);
+
+                ctx.fillStyle = "white";
+                ctx.font = "30px Arial";
+                ctx.textAlign = "center";
+                ctx.fillText("GAME OVER!", 200, 190);
+
+                ctx.font = "18px Arial";
+                ctx.fillText("Score: " + score, 200, 225);
+
+    let playerName = localStorage.getItem("nexusName");
+
+if (!playerName) {
+    playerName = prompt("Game over! Enter your player name:");
+}
+
+    if (playerName && playerName.trim()) {
+        let scores = JSON.parse(
+            localStorage.getItem("nexusScores") || "[]"
+        );
+
+        scores.push({
+            name: playerName.trim().slice(0, 20),
+            score: score
+        });
+
+        scores.sort((a, b) => b.score - a.score);
+
+        localStorage.setItem(
+            "nexusScores",
+            JSON.stringify(scores)
+        );
+
+        alert("Your score has been saved! 🏆");
+    }
+}
+
+
+        document.addEventListener("keydown", function(event) {
+            if (!running) return;
+
+            const keys = {
+                ArrowUp: [0, -size],
+                ArrowDown: [0, size],
+                ArrowLeft: [-size, 0],
+                ArrowRight: [size, 0]
+            };
+
+            const next = keys[event.key];
+
+            if (!next) return;
+
+            event.preventDefault();
+
+            if (next[0] === -dx && next[1] === -dy) return;
+
+            dx = next[0];
+            dy = next[1];
+        });
+    </script>
+
+</body>
+</html>
